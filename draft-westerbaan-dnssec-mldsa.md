@@ -97,10 +97,9 @@ security category 2, which is defined as the (quantum) collision resistance
 of SHA-256.  ML-DSA-44 has the smallest keys and signatures of the three
 ML-DSA parameter sets, which makes it the most suitable for use in the DNS.
 
-{:aside}
-> *Note*: The codepoint assigned by IANA refers to version 03 of this document.
-> The present version of the document is compatible: it defines
-> the same codepoint.
+The codepoint assigned by IANA refers to version 03 of this document.
+The present version of the document is bit-for-bit compatible with that version:
+it defines the same codepoint.
 
 # Conventions and Definitions
 
@@ -270,8 +269,14 @@ apply when ML-DSA is used for DNSSEC and especially during online signing.
 
 # IANA Considerations
 
-IANA has added the following entry to the "Domain Name System Security (DNSSEC)
-Algorithm Numbers" registry.
+IANA has assigned algorithm number 18 from the "Domain Name System Security
+(DNSSEC) Algorithm Numbers" registry to an earlier version of this docment.
+The present version of the document is bit-for-bit compatible with that
+version: it defines the same codepoint.
+
+When this document is accepted as a standards-track document to be published
+as an RFC, IANA should change the entry in the "Domain Name System Security
+(DNSSEC) Algorithm Numbers" registry to the following.
 
 | Field                          | Value                            |
 |--------------------------------|----------------------------------|
@@ -280,11 +285,11 @@ Algorithm Numbers" registry.
 | Mnemonic                       | MLDSA44                          |
 | Zone Signing                   | Y                                |
 | Trans. Sec.                    | \*                               |
-| Use for DNSSEC Signing         | MAY                              |
-| Use for DNSSEC Validation      | MAY                              |
-| Implement for DNSSEC Signing   | MAY                              |
-| Implement for DNSSEC Validation| MAY                              |
-| Reference                      | draft-westerbaan-dnssec-mldsa-03 |
+| Use for DNSSEC Signing         | RECOMMENDED                      |
+| Use for DNSSEC Validation      | RECOMMENDED                      |
+| Implement for DNSSEC Signing   | RECOMMENDED                      |
+| Implement for DNSSEC Validation| RECOMMENDED                      |
+| Reference                      | This document                    |
 {: title="New DNSSEC Algorithm Number entry"}
 
 \* There has been no determination of standardization of the use of this
