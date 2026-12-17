@@ -57,8 +57,6 @@ informative:
   RFC6605:
   RFC6840:
 
-...
-
 --- abstract
 
 This document describes how to specify Module-Lattice-Based Digital
