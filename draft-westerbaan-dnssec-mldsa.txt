@@ -75,17 +75,17 @@ Table of Contents
 
    1.  Introduction
    2.  Conventions and Definitions
-   3.  DNSKEY Resource Records
-   4.  RRSIG Resource Records
-   5.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
-   6.  Examples
-   7.  Security Considerations
-     7.1.  ML-DSA
-     7.2.  Downgrades
-   8.  IANA Considerations
-   9.  References
-     9.1.  Normative References
-     9.2.  Informative References
+   3.  Key generation
+   4.  DNSKEY Resource Records
+   5.  RRSIG Resource Records
+   6.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
+   7.  Examples
+   8.  Security Considerations
+     8.1.  ML-DSA
+   9.  IANA Considerations
+   10. References
+     10.1.  Normative References
+     10.2.  Informative References
    Acknowledgments
    Authors' Addresses
 
@@ -130,7 +130,15 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-3.  DNSKEY Resource Records
+3.  Key generation
+
+   ML-DSA key generation uses the ML-DSA.KeyGen_internal algorithm
+   defined in [FIPS204] section 6.1 and not the ML-DSA.KeyGen algorithm,
+   as only the former allows the private key seed to be emitted, and the
+   private key format (as described in Section 7) uses the seed, not the
+   2560-octet private key value derived from it.
+
+4.  DNSKEY Resource Records
 
    An ML-DSA-44 public key consists of a 1312-octet value as produced by
    the key generation algorithm ML-DSA.KeyGen defined in Section 5.1 of
@@ -138,7 +146,7 @@ Table of Contents
    resource record as a simple bit string, using the byte encoding of
    the public key described in Section 7.2 of [FIPS204].
 
-4.  RRSIG Resource Records
+5.  RRSIG Resource Records
 
    An ML-DSA-44 signature consists of a 2420-octet value as produced by
    the signing algorithm ML-DSA.Sign defined in Section 5.2 of
@@ -152,22 +160,23 @@ Table of Contents
    [FIPS204].  The message signed is the data to be signed as described
    in Section 3.1.8.1 of [RFC4034].
 
-5.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
+6.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
 
    The algorithm number associated with the use of ML-DSA-44 in DS,
    DNSKEY, and RRSIG resource records is 18.  This registration is fully
    defined in the IANA Considerations section.
 
-6.  Examples
+7.  Examples
 
    The following example, in the style of Section 6 of [RFC6605], shows
    an ML-DSA-44 DNSKEY, its corresponding DS record, and an RRSIG over
    an MX RRset.  The key was generated deterministically from the
    32-octet seed shown in the PrivateKey field, and the signature was
    produced using the deterministic variant of ML-DSA (rnd set to all
-   zeroes) so that the example is byte-for-byte reproducible.  Because
-   of the size of ML-DSA-44 keys and signatures, the base64-encoded
-   values are wrapped.
+   zeroes) so that the example is byte-for-byte reproducible.  As noted
+   in Section 8, signer implementations may choose to not use the
+   deterministic variant.  Because of the size of ML-DSA-44 keys and
+   signatures, the base64-encoded values are wrapped.
 
 Private-key-format: v1.3
 Algorithm: 18 (MLDSA44)
@@ -268,34 +277,19 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
              S15zlJe3xNj+BAURHCApKjBkh5emuLy+w9zn6vn6/QsbXWp6hZWcoLO6ytLf
              6/H+DhguNzs/VFVbg5SXo62wztPoAAAAAAAAAAAAAA0jNEY= )
 
-7.  Security Considerations
+8.  Security Considerations
 
-7.1.  ML-DSA
+8.1.  ML-DSA
 
    The security considerations of [FIPS204] apply.
 
    In particular sections 3.4 and 3.6 of [FIPS204] discuss additional
    considerations for implementing ML-DSA, including guidance on the
-   choice of hedged vs deterministic variants.  These considerations
+   choice of hedged vs. deterministic variants.  These considerations
    apply when ML-DSA is used for DNSSEC and especially during online
    signing.
 
-7.2.  Downgrades
-
-   Section 5.11 of [RFC6840] recommends validators to accept any single
-   valid path.  Such lenient validators are vulnerable to a downgrade
-   attack: if a zone is signed by ML-DSA-44 and a quantum-vulnerable
-   algorithm, then a quantum attacker can strip the ML-DSA-44
-   signatures, and have the lenient validator accept the forged quantum-
-   vulnerable signature.
-
-   This does not apply if the lenient validator does not accept any
-   quantum-vulnerable algorithms or if the zone is only signed by ML-
-   DSA-44.  A validator that insists on the presence of a valid ML-
-   DSA-44 RRSIG when the availability is advertised in the zones DS
-   RRset, also evades the downgrade.
-
-8.  IANA Considerations
+9.  IANA Considerations
 
    IANA has added the following entry to the "Domain Name System
    Security (DNSSEC) Algorithm Numbers" registry.
@@ -330,9 +324,9 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
    * There has been no determination of standardization of the use of
    this algorithm with Transaction Security.
 
-9.  References
+10.  References
 
-9.1.  Normative References
+10.1.  Normative References
 
    [FIPS204]  National Institute of Standards and Technology (NIST),
               "Module-Lattice-Based Digital Signature Standard",
@@ -363,7 +357,7 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-9.2.  Informative References
+10.2.  Informative References
 
    [RFC6605]  Hoffman, P. and W.C.A. Wijngaards, "Elliptic Curve Digital
               Signature Algorithm (DSA) for DNSSEC", RFC 6605,
