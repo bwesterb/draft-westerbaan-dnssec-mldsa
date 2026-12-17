@@ -295,4 +295,6 @@ algorithm with Transaction Security.
 # Acknowledgments
 {:numbered="false"}
 
-TODO
+The authors appreciate the comments received about this document in various fora,
+including the PQ-DNSSEC mailing list and the DNSOP Working Group in the IETF,
+as well as many offline discussions.
