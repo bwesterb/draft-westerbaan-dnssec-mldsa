@@ -56,6 +56,7 @@ normative:
 informative:
   RFC6605:
   RFC6840:
+  RFC9881:
 
 --- abstract
 
@@ -99,21 +100,13 @@ The codepoint assigned by IANA refers to version 03 of this document.
 The present version of the document is bit-for-bit compatible with that version:
 it defines the same codepoint.
 
-The DNSKEY and RRSIG resource records associated ith this algorithm are
+The DNSKEY and RRSIG resource records associated with this algorithm are
 large enough to cause most or all DNS responses that include those records
 to require transport over TCP.
 
 # Conventions and Definitions
 
 {::boilerplate bcp14-tagged}
-
-# Key generation
-
-ML-DSA key generation uses the ML-DSA.KeyGen_internal algorithm
-defined in {{FIPS204}} section 6.1 and not the ML-DSA.KeyGen algorithm,
-as only the former allows the private key seed to be emitted,
-and the private key format (as described in {{Examples}}) uses the seed,
-not the 2560-octet private key value derived from it.
 
 # DNSKEY Resource Records
 
@@ -142,6 +135,14 @@ in Section 3.1.8.1 of {{RFC4034}}.
 The algorithm number associated with the use of ML-DSA-44 in DS, DNSKEY,
 and RRSIG resource records is 18.  This registration is fully defined
 in the IANA Considerations section.
+
+# Private key format
+
+{{FIPS204}} allows two formats for the private key: an expanded 2560-octet
+private key and a 32-octet seed. The example below, {{Examples}},
+uses the seed format. The expanded keypair is computed
+by passing the seed to the `ML-DSA.KeyGen_internal` function
+of {{FIPS204}}. See also {{Section 8.1 of RFC9881}} for more context.
 
 # Examples  {#Examples}
 
@@ -268,6 +269,20 @@ In particular sections 3.4 and 3.6 of {{FIPS204}} discuss additional
 considerations for implementing ML-DSA, including guidance on the
 choice of hedged vs. deterministic variants. These considerations
 apply when ML-DSA is used for DNSSEC and especially during online signing.
+
+## Multisigned zones and downgrades
+
+Section 5.11 of {{RFC6840}} recommends validators to accept any single
+valid path.  Such lenient validators are vulnerable to a downgrade attack
+when validating a zone that is signed by both an ML-DSA-44 and a
+vulnerable algorithm, as an attacker can strip the ML-DSA-44 signatures,
+and have the lenient validator accept the forged signatures.
+
+This does not apply if the lenient validator does not accept any
+vulnerable algorithms or if the zone is only signed by secure algorithms.
+A validator that insists on the presence of a valid ML-DSA-44 RRSIG
+when the availability is advertised in the zones DS RRset, also evades the
+downgrade.
 
 # IANA Considerations
 
