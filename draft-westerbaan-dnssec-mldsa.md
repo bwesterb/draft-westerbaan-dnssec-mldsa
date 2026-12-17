@@ -106,6 +106,14 @@ ML-DSA parameter sets, which makes it the most suitable for use in the DNS.
 
 {::boilerplate bcp14-tagged}
 
+# Key generation
+
+ML-DSA key generation uses the ML-DSA.KeyGen_internal algorithm
+defined in {{FIPS204}} section 6.1 and not the ML-DSA.KeyGen algorithm,
+as only the former allows the private key seed to be emitted,
+and the private key format (as described in {{Examples}}) uses the seed,
+not the 2560-octet private key value derived from it.
+
 # DNSKEY Resource Records
 
 An ML-DSA-44 public key consists of a 1312-octet value as produced by
@@ -134,14 +142,16 @@ The algorithm number associated with the use of ML-DSA-44 in DS, DNSKEY,
 and RRSIG resource records is 18.  This registration is fully defined
 in the IANA Considerations section.
 
-# Examples
+# Examples  {#Examples}
 
 The following example, in the style of Section 6 of {{RFC6605}}, shows an
 ML-DSA-44 DNSKEY, its corresponding DS record, and an RRSIG over an MX
 RRset.  The key was generated deterministically from the 32-octet seed
 shown in the PrivateKey field, and the signature was produced using the
 deterministic variant of ML-DSA (rnd set to all zeroes) so that the
-example is byte-for-byte reproducible.  Because of the size of ML-DSA-44
+example is byte-for-byte reproducible.  As noted in {{Security}},
+signer implementations may choose to not use the deterministic variant.
+Because of the size of ML-DSA-44
 keys and signatures, the base64-encoded values are wrapped.
 
 ~~~
@@ -245,29 +255,15 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
              6/H+DhguNzs/VFVbg5SXo62wztPoAAAAAAAAAAAAAA0jNEY= )
 ~~~
 
-# Security Considerations
+# Security Considerations  {#Security}
 
 ## ML-DSA
 The security considerations of {{FIPS204}} apply.
 
 In particular sections 3.4 and 3.6 of {{FIPS204}} discuss additional
 considerations for implementing ML-DSA, including guidance on the
-choice of hedged vs deterministic variants. These considerations
+choice of hedged vs. deterministic variants. These considerations
 apply when ML-DSA is used for DNSSEC and especially during online signing.
-
-## Downgrades
-
-Section 5.11 of {{RFC6840}} recommends validators to accept any single
-valid path. Such lenient validators are vulnerable to a downgrade attack:
-if a zone is signed by ML-DSA-44 and a quantum-vulnerable algorithm,
-then a quantum attacker can strip the ML-DSA-44 signatures, and have the
-lenient validator accept the forged quantum-vulnerable signature.
-
-This does not apply if the lenient validator does not accept any
-quantum-vulnerable algorithms or if the zone is only signed by ML-DSA-44.
-A validator that insists on the presence of a valid ML-DSA-44 RRSIG
-when the availability is advertised in the zones DS RRset, also evades the
-downgrade.
 
 # IANA Considerations
 
