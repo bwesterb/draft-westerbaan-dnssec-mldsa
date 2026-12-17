@@ -35,6 +35,10 @@ author:
     fullname: "Sophie Schmieg"
     organization: Google
     email: sschmieg@google.com
+ -
+    fullname: "Paul Hoffman"
+    organization: ICANN
+    email: paul.hoffman@icann.org
 
 normative:
   RFC4033:
