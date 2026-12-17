@@ -118,9 +118,13 @@ Table of Contents
    signatures of the three ML-DSA parameter sets, which makes it the
    most suitable for use in the DNS.
 
-      |  _Note_: The codepoint assigned by IANA refers to version 03 of
-      |  this document.  The present version of the document is
-      |  compatible: it defines the same codepoint.
+   The codepoint assigned by IANA refers to version 03 of this document.
+   The present version of the document is bit-for-bit compatible with
+   that version: it defines the same codepoint.
+
+   The DNSKEY and RRSIG resource records associated ith this algorithm
+   are large enough to cause most or all DNS responses that include
+   those records to require transport over TCP.
 
 2.  Conventions and Definitions
 
@@ -177,6 +181,9 @@ Table of Contents
    in Section 8, signer implementations may choose to not use the
    deterministic variant.  Because of the size of ML-DSA-44 keys and
    signatures, the base64-encoded values are wrapped.
+
+   (Note that the format of section and of Section 6.1 of [RFC6605] are
+   not standardized.)
 
 Private-key-format: v1.3
 Algorithm: 18 (MLDSA44)
@@ -291,33 +298,39 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
 
 9.  IANA Considerations
 
-   IANA has added the following entry to the "Domain Name System
-   Security (DNSSEC) Algorithm Numbers" registry.
+   IANA has assigned algorithm number 18 from the "Domain Name System
+   Security (DNSSEC) Algorithm Numbers" registry to an earlier version
+   of this docment.  The present version of the document is bit-for-bit
+   compatible with that version: it defines the same codepoint.
 
-    +==============================+==================================+
-    | Field                        | Value                            |
-    +==============================+==================================+
-    | Number                       | 18                               |
-    +------------------------------+----------------------------------+
-    | Description                  | ML-DSA-44                        |
-    +------------------------------+----------------------------------+
-    | Mnemonic                     | MLDSA44                          |
-    +------------------------------+----------------------------------+
-    | Zone Signing                 | Y                                |
-    +------------------------------+----------------------------------+
-    | Trans.  Sec.                 | *                                |
-    +------------------------------+----------------------------------+
-    | Use for DNSSEC Signing       | MAY                              |
-    +------------------------------+----------------------------------+
-    | Use for DNSSEC Validation    | MAY                              |
-    +------------------------------+----------------------------------+
-    | Implement for DNSSEC Signing | MAY                              |
-    +------------------------------+----------------------------------+
-    | Implement for DNSSEC         | MAY                              |
-    | Validation                   |                                  |
-    +------------------------------+----------------------------------+
-    | Reference                    | draft-westerbaan-dnssec-mldsa-03 |
-    +------------------------------+----------------------------------+
+   When this document is accepted as a standards-track document to be
+   published as an RFC, IANA should change the entry in the "Domain Name
+   System Security (DNSSEC) Algorithm Numbers" registry to the
+   following.
+
+            +=================================+===============+
+            | Field                           | Value         |
+            +=================================+===============+
+            | Number                          | 18            |
+            +---------------------------------+---------------+
+            | Description                     | ML-DSA-44     |
+            +---------------------------------+---------------+
+            | Mnemonic                        | MLDSA44       |
+            +---------------------------------+---------------+
+            | Zone Signing                    | Y             |
+            +---------------------------------+---------------+
+            | Trans.  Sec.                    | *             |
+            +---------------------------------+---------------+
+            | Use for DNSSEC Signing          | RECOMMENDED   |
+            +---------------------------------+---------------+
+            | Use for DNSSEC Validation       | RECOMMENDED   |
+            +---------------------------------+---------------+
+            | Implement for DNSSEC Signing    | RECOMMENDED   |
+            +---------------------------------+---------------+
+            | Implement for DNSSEC Validation | RECOMMENDED   |
+            +---------------------------------+---------------+
+            | Reference                       | This document |
+            +---------------------------------+---------------+
 
                  Table 1: New DNSSEC Algorithm Number entry
 
@@ -371,7 +384,9 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
 
 Acknowledgments
 
-   TODO
+   The authors appreciate the comments received about this document in
+   various fora, including the PQ-DNSSEC mailing list and the DNSOP
+   Working Group in the IETF, as well as many offline discussions.
 
 Authors' Addresses
 
