@@ -75,13 +75,14 @@ Table of Contents
 
    1.  Introduction
    2.  Conventions and Definitions
-   3.  Key generation
-   4.  DNSKEY Resource Records
-   5.  RRSIG Resource Records
-   6.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
+   3.  DNSKEY Resource Records
+   4.  RRSIG Resource Records
+   5.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
+   6.  Private key format
    7.  Examples
    8.  Security Considerations
      8.1.  ML-DSA
+     8.2.  Multisigned zones and downgrades
    9.  IANA Considerations
    10. References
      10.1.  Normative References
@@ -122,7 +123,7 @@ Table of Contents
    The present version of the document is bit-for-bit compatible with
    that version: it defines the same codepoint.
 
-   The DNSKEY and RRSIG resource records associated ith this algorithm
+   The DNSKEY and RRSIG resource records associated with this algorithm
    are large enough to cause most or all DNS responses that include
    those records to require transport over TCP.
 
@@ -134,15 +135,7 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-3.  Key generation
-
-   ML-DSA key generation uses the ML-DSA.KeyGen_internal algorithm
-   defined in [FIPS204] section 6.1 and not the ML-DSA.KeyGen algorithm,
-   as only the former allows the private key seed to be emitted, and the
-   private key format (as described in Section 7) uses the seed, not the
-   2560-octet private key value derived from it.
-
-4.  DNSKEY Resource Records
+3.  DNSKEY Resource Records
 
    An ML-DSA-44 public key consists of a 1312-octet value as produced by
    the key generation algorithm ML-DSA.KeyGen defined in Section 5.1 of
@@ -150,7 +143,7 @@ Table of Contents
    resource record as a simple bit string, using the byte encoding of
    the public key described in Section 7.2 of [FIPS204].
 
-5.  RRSIG Resource Records
+4.  RRSIG Resource Records
 
    An ML-DSA-44 signature consists of a 2420-octet value as produced by
    the signing algorithm ML-DSA.Sign defined in Section 5.2 of
@@ -164,11 +157,19 @@ Table of Contents
    [FIPS204].  The message signed is the data to be signed as described
    in Section 3.1.8.1 of [RFC4034].
 
-6.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
+5.  Algorithm Number for DS, DNSKEY, and RRSIG Resource Records
 
    The algorithm number associated with the use of ML-DSA-44 in DS,
    DNSKEY, and RRSIG resource records is 18.  This registration is fully
    defined in the IANA Considerations section.
+
+6.  Private key format
+
+   [FIPS204] allows two formats for the private key: an expanded
+   2560-octet private key and a 32-octet seed.  The example below,
+   Section 7, uses the seed format.  The expanded keypair is computed by
+   passing the seed to the ML-DSA.KeyGen_internal function of [FIPS204].
+   See also Section 8.1 of [RFC9881] for more context.
 
 7.  Examples
 
@@ -296,6 +297,21 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
    apply when ML-DSA is used for DNSSEC and especially during online
    signing.
 
+8.2.  Multisigned zones and downgrades
+
+   Section 5.11 of [RFC6840] recommends validators to accept any single
+   valid path.  Such lenient validators are vulnerable to a downgrade
+   attack when validating a zone that is signed by both an ML-DSA-44 and
+   a vulnerable algorithm, as an attacker can strip the ML-DSA-44
+   signatures, and have the lenient validator accept the forged
+   signatures.
+
+   This does not apply if the lenient validator does not accept any
+   vulnerable algorithms or if the zone is only signed by secure
+   algorithms.  A validator that insists on the presence of a valid ML-
+   DSA-44 RRSIG when the availability is advertised in the zones DS
+   RRset, also evades the downgrade.
+
 9.  IANA Considerations
 
    IANA has assigned algorithm number 18 from the "Domain Name System
@@ -381,6 +397,13 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
               Implementation Notes for DNS Security (DNSSEC)", RFC 6840,
               DOI 10.17487/RFC6840, February 2013,
               <https://www.rfc-editor.org/rfc/rfc6840>.
+
+   [RFC9881]  Massimo, J., Kampanakis, P., Turner, S., and B. E.
+              Westerbaan, "Internet X.509 Public Key Infrastructure --
+              Algorithm Identifiers for the Module-Lattice-Based Digital
+              Signature Algorithm (ML-DSA)", RFC 9881,
+              DOI 10.17487/RFC9881, October 2025,
+              <https://www.rfc-editor.org/rfc/rfc9881>.
 
 Acknowledgments
 
