@@ -101,6 +101,10 @@ The codepoint assigned by IANA refers to version 03 of this document.
 The present version of the document is bit-for-bit compatible with that version:
 it defines the same codepoint.
 
+The DNSKEY and RRSIG resource records associated ith this algorithm are
+large enough to cause most or all DNS responses that include those records
+to require transport over TCP.
+
 # Conventions and Definitions
 
 {::boilerplate bcp14-tagged}
