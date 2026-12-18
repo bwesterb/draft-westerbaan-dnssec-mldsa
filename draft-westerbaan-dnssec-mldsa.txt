@@ -5,10 +5,10 @@
 Domain Name System Operations                           B. E. Westerbaan
 Internet-Draft                                                Cloudflare
 Intended status: Standards Track                              S. Schmieg
-Expires: 20 June 2027                                             Google
+Expires: 21 June 2027                                             Google
                                                               P. Hoffman
                                                                    ICANN
-                                                        17 December 2026
+                                                        18 December 2026
 
 
          Module-Lattice Digital Signature Algorithm for DNSSEC
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 21 June 2027.
 
 Copyright Notice
 
@@ -183,8 +183,8 @@ Table of Contents
    deterministic variant.  Because of the size of ML-DSA-44 keys and
    signatures, the base64-encoded values are wrapped.
 
-   (Note that the format of section and of Section 6.1 of [RFC6605] are
-   not standardized.)
+   (Note that the format of this section and of Section 6.1 of [RFC6605]
+   are not standardized.)
 
 Private-key-format: v1.3
 Algorithm: 18 (MLDSA44)
