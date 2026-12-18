@@ -156,7 +156,7 @@ signer implementations may choose to not use the deterministic variant.
 Because of the size of ML-DSA-44
 keys and signatures, the base64-encoded values are wrapped.
 
-(Note that the format of section and of Section 6.1 of {{RFC6605}}
+(Note that the format of this section and of Section 6.1 of {{RFC6605}}
 are not standardized.)
 
 ~~~
